@@ -1,0 +1,22 @@
+server:
+  addr: "127.0.0.1:8080"
+  read_timeout: 30s
+  idle_timeout: 120s
+  max_body_bytes: 1048576
+  shutdown_timeout: 10s
+
+tenants:
+  - id: agent-a
+    virtual_key: "${TENANT_A_VIRTUAL_KEY}"
+    routes:
+      - model: local-chat
+        providers: [ollama-local]
+
+providers:
+  - name: ollama-local
+    type: ollama
+    base_url: "http://127.0.0.1:11434"
+    timeout: 120s
+    think: false
+    model_map:
+      local-chat: "qwen3:0.6b"
